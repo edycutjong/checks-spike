@@ -15,7 +15,7 @@ checks:
   docs:
     script: echo "::notice file=README.md::docs ran"
     when:
-      changed: ["docs/**"]
+      changed: ["docs/b.md", "docs/deep/**"]
   leading slash:
     script: echo "::notice file=README.md::leading slash ran"
     when:
