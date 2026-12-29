@@ -4,6 +4,7 @@ on:
     inputs:
       branch: {description: Branch to open, required: true}
       title: {description: Title, required: true}
+      base: {description: Base branch, default: main}
 permissions:
   contents: read
   pull-requests: write
@@ -15,4 +16,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           BRANCH: ${{ inputs.branch }}
           TITLE: ${{ inputs.title }}
-        run: gh pr create --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --base main --title "$TITLE" --body "Opened by the workflow, for a trial."
+          BASE: ${{ inputs.base }}
+        run: gh pr create --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --base "$BASE" --title "$TITLE" --body "Opened by the workflow, for a trial."
