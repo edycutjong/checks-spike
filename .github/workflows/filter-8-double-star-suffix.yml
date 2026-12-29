@@ -1,0 +1,11 @@
+name: filter 8-double-star-suffix
+on:
+  pull_request:
+    paths:
+      - "**.md"
+permissions: {}
+jobs:
+  ran:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "filter 8-double-star-suffix started"

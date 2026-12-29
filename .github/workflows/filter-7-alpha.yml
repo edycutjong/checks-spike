@@ -1,0 +1,11 @@
+name: filter 7-alpha
+on:
+  pull_request:
+    paths:
+      - "alpha/**"
+permissions: {}
+jobs:
+  ran:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "filter 7-alpha started"
