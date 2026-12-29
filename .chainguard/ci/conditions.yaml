@@ -3,7 +3,8 @@ environment:
   packages: []
 checks:
   always:
-    script: echo "always runs"
+    advisory: true
+    script: exit 1
   whole alpha:
     script: echo "::notice file=README.md::whole alpha ran"
     when:
