@@ -1,0 +1,84 @@
+version: 1
+environment:
+  packages:
+    - python-3.13
+checks:
+  pointing:
+    description: Points at a line in a file that this pull request does not change.
+    shell: python-3.13
+    script: |
+      import sys
+      print("::error file=list.txt,line=7,title=Title of the error::First sentence.%0ASecond line.%0A%0A    indented code%0A%0AAfter an empty line. `backticks` and **stars** and 100%25.")
+      print("::error file=list.txt,line=20::No title here, one line.")
+      print("::warning file=list.txt,line=12,endLine=14,title=A warning%2C with a comma::Three lines are meant.")
+      print("::notice file=src/app.py,line=2,title=In a changed file::This line is in the pull request.")
+      print("::error file=not/there.txt,line=3,title=Missing file::This file does not exist.")
+      print("::error title=No file::This error names no file.")
+      sys.exit(1)
+  summary:
+    description: Shows what a summary can hold.
+    shell: python-3.13
+    script: |
+      print("""::sandbox-summary::
+      ## A heading
+
+      One **bold** word, one `code` word, a [link into the repo](https://github.com/edycutjong/checks-spike/blob/main/list.txt#L7) and an [outside link](https://example.com/).
+
+      | Item | Before | Now |
+      |---|---|---|
+      | `alpha/` (3 files) | first, second | **nobody** |
+      | `beta/one.txt` | first | first |
+
+      ```diff
+      - /old/line  @someone
+      + /new/line  @someone
+      ```
+
+      ```yaml
+            - "sample/**"
+      ```
+
+      <details><summary>Folded part</summary>
+
+      | More | Rows |
+      |---|---|
+      | a | b |
+
+      </details>
+
+      <b>raw html</b> :warning: ⚠️ ❌ @edycutjong #1
+
+      > A quote.
+      ::end-sandbox-summary::""".replace("\n      ", "\n"))
+  long:
+    description: Shows what is cut.
+    shell: python-3.13
+    script: |
+      for n in range(1, 61):
+          text = "Annotation number %d." % n
+          if n == 1:
+              text += " " + "x" * 5000 + " end-of-5000"
+          if n == 2:
+              text += " " + "y" * 70000 + " end-of-70000"
+          print("::warning file=list.txt,line=%d,title=Number %d::%s" % ((n - 1) % 40 + 1, n, text))
+      print("::sandbox-summary::")
+      print("| Row | Text |\n|---|---|")
+      for n in range(1, 1201):
+          print("| %d | %s |" % (n, "sample text " * 5))
+      print("::end-sandbox-summary::")
+  silent:
+    description: Prints nothing.
+    shell: python-3.13
+    script: |
+      pass
+  one line:
+    description: Prints one ordinary line.
+    shell: python-3.13
+    script: |
+      print("Nothing to do here.")
+  two sentences:
+    description: Fails with a tool failure code and no output at all.
+    advisory: true
+    shell: python-3.13
+    script: |
+      raise SystemExit(2)
