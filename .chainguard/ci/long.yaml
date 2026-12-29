@@ -1,0 +1,17 @@
+version: 1
+environment:
+  packages:
+    - python-3.13
+checks:
+  long failure:
+    description: Fails after a lot of output, with the messages last.
+    shell: python-3.13
+    script: |
+      import sys
+      print("::sandbox-summary::")
+      for n in range(300):
+          print(f"- summary row {n}: sample text sample text sample text")
+      print("::end-sandbox-summary::")
+      for n in range(5):
+          print(f"::error file=list.txt,line={n+1},title=Message {n}::" + "word " * 60 + "end.")
+      sys.exit(1)
