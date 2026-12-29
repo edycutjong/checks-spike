@@ -11,7 +11,7 @@ checks:
   whole beta:
     script: echo "::notice file=README.md::whole beta ran"
     when:
-      changed: ["beta/**"]
+      changed: ["beta/three.txt"]
   docs:
     script: echo "::notice file=README.md::docs ran"
     when:
