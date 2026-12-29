@@ -1,0 +1,18 @@
+version: 1
+environment:
+  packages:
+    - python-3.13
+checks:
+  text:
+    description: Odd characters in messages and summaries.
+    shell: python-3.13
+    script: |
+      print("::warning file=list.txt,line=3,title=Names @someone::Put this line there instead:%0A%0A    /new/line/ @someone @some-org/some-team someone@example.com%0A%0AEnd.")
+      print("::warning file=list.txt,line=4,title=Accents::" + "é" * 5000)
+      print("::warning file=list.txt,line=5,title=Signs::a: b, c % d ' \" < > & <b>x</b> [x](https://example.com) - \"!services/**\" \\ | end")
+      print("::warning file=list.txt,line=6,title=" + "t" * 400 + "::Long title.")
+      print("::warning file=list.txt,line=999,title=Line beyond the end::The file has 40 lines.")
+      print("::warning file=list.txt,line=0,title=Line zero::Zero.")
+      print("::sandbox-summary::")
+      print("Inline `/new/line/ @someone` and a block:\n\n```\n/new/line/ @someone @some-org/some-team someone@example.com\n      - \"new/**\"\n```\n\n    /indented/ @someone\n\nA pipe in a table:\n\n| a | b |\n|---|---|\n| `x\\|y` | `\"!a/**\"` |\n\n&#64;someone \\@someone")
+      print("::end-sandbox-summary::")
