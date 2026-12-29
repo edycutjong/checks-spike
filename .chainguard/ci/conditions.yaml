@@ -4,10 +4,6 @@ environment:
 checks:
   always:
     script: echo "always runs"
-  whole alpha:
-    script: echo "::notice file=README.md::whole alpha ran"
-    when:
-      changed: ["alpha/**"]
   whole beta:
     script: echo "::notice file=README.md::whole beta ran"
     when:
