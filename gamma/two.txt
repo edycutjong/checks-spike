@@ -1,6 +1,6 @@
 alpha two line 1: sample text number 37
 alpha two line 2: sample text number 74
-alpha two line 3: sample text number 10
+alpha two line 3: changed text number 10
 alpha two line 4: sample text number 47
 alpha two line 5: sample text number 84
 alpha two line 6: sample text number 20
