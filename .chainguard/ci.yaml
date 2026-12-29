@@ -1,0 +1,6 @@
+version: 1
+environment:
+  packages: [nodejs-22]
+checks:
+  theirs:
+    script: node --version
