@@ -3,7 +3,7 @@ environment:
   packages: []
 checks:
   always:
-    script: echo "always runs"
+    script: echo "::notice file=README.md::the edited version ran"
   whole alpha:
     script: echo "::notice file=README.md::whole alpha ran"
     when:
