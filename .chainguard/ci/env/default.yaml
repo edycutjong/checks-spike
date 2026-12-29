@@ -1,0 +1,5 @@
+version: 1
+environment:
+  packages: [nodejs-22]
+  vars:
+    LABEL: from-default
