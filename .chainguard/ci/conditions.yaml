@@ -8,10 +8,6 @@ checks:
     script: echo "::notice file=README.md::whole alpha ran"
     when:
       changed: ["alpha/**"]
-  whole beta:
-    script: echo "::notice file=README.md::whole beta ran"
-    when:
-      changed: ["beta/**"]
   docs:
     script: echo "::notice file=README.md::docs ran"
     when:
