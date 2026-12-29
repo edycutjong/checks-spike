@@ -65,6 +65,3 @@ checks:
       - name: second
         vars: {PART: second}
         when: {changed: ["beta/**"]}
-      - name: third
-        vars: {PART: third}
-        when: {changed: ["gone/**"]}
