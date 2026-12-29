@@ -51,7 +51,7 @@ checks:
   dead beside living:
     script: echo "::notice file=README.md::dead beside living ran"
     when:
-      changed: ["gone/**", "beta/**"]
+      changed: ["beta/**"]
   never existed:
     script: echo "::notice file=README.md::never existed ran"
     when:
