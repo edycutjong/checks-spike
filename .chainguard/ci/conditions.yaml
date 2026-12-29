@@ -68,3 +68,7 @@ checks:
       - name: third
         vars: {PART: third}
         when: {changed: ["gone/**"]}
+  two folders:
+    script: echo "::notice file=README.md::two folders ran"
+    when:
+      changed: ["alpha/**", "beta/**"]
