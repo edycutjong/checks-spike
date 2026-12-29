@@ -1,0 +1,70 @@
+version: 1
+environment:
+  packages: []
+checks:
+  always:
+    script: echo "always runs"
+  whole alpha:
+    script: echo "::notice file=README.md::whole alpha ran"
+    when:
+      changed: ["alpha/**"]
+  whole beta:
+    script: echo "::notice file=README.md::whole beta ran"
+    when:
+      changed: ["beta/**"]
+  docs:
+    script: echo "::notice file=README.md::docs ran"
+    when:
+      changed: ["docs/**"]
+  leading slash:
+    script: echo "::notice file=README.md::leading slash ran"
+    when:
+      changed: ["/docs/**"]
+  dot slash:
+    script: echo "::notice file=README.md::dot slash ran"
+    when:
+      changed: ["./docs/**"]
+  bare folder:
+    script: echo "::notice file=README.md::bare folder ran"
+    when:
+      changed: ["docs"]
+  trailing slash:
+    script: echo "::notice file=README.md::trailing slash ran"
+    when:
+      changed: ["docs/"]
+  other case:
+    script: echo "::notice file=README.md::other case ran"
+    when:
+      changed: ["Docs/**"]
+  double star suffix:
+    script: echo "::notice file=README.md::double star suffix ran"
+    when:
+      changed: ["**.md"]
+  question mark:
+    script: echo "::notice file=README.md::question mark ran"
+    when:
+      changed: ["doc?/a.md"]
+  dead:
+    script: echo "::notice file=README.md::dead ran"
+    when:
+      changed: ["gone/**"]
+  dead beside living:
+    script: echo "::notice file=README.md::dead beside living ran"
+    when:
+      changed: ["gone/**", "beta/**"]
+  never existed:
+    script: echo "::notice file=README.md::never existed ran"
+    when:
+      changed: ["nowhere/**"]
+  each:
+    script: echo "::notice file=README.md::each $PART ran"
+    foreach:
+      - name: first
+        vars: {PART: first}
+        when: {changed: ["alpha/**"]}
+      - name: second
+        vars: {PART: second}
+        when: {changed: ["beta/**"]}
+      - name: third
+        vars: {PART: third}
+        when: {changed: ["gone/**"]}
