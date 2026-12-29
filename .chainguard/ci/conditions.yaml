@@ -7,7 +7,7 @@ checks:
   whole alpha:
     script: echo "::notice file=README.md::whole alpha ran"
     when:
-      changed: ["alpha/**"]
+      changed: ["alpha/three.txt"]
   whole beta:
     script: echo "::notice file=README.md::whole beta ran"
     when:
