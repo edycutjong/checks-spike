@@ -59,9 +59,6 @@ checks:
   each:
     script: echo "::notice file=README.md::each $PART ran"
     foreach:
-      - name: first
-        vars: {PART: first}
-        when: {changed: ["alpha/**"]}
       - name: second
         vars: {PART: second}
         when: {changed: ["beta/**"]}
