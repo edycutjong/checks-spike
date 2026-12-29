@@ -1,0 +1,8 @@
+version: 1
+environment:
+  packages: []
+checks:
+  gamma:
+    script: echo ok
+    when:
+      changed: ["gamma/**"]
