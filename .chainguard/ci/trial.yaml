@@ -1,0 +1,72 @@
+version: 1
+environment:
+  packages:
+    - python-3.13
+    - py3.13-pyyaml
+    - git
+checks:
+  facts:
+    description: Prints what is in the machine. A trial.
+    shell: python-3.13
+    timeout: 5m
+    script: |
+      import os, socket, subprocess, sys, time
+      start = time.time()
+
+      def git(*args):
+          done = subprocess.run(["git", *args], capture_output=True, text=True)
+          text = (done.stdout + done.stderr).strip()
+          return text if done.returncode == 0 else f"[exit {done.returncode}] {text}"
+
+      def show(name, value):
+          print(f"FACT {name}: {value}", flush=True)
+
+      show("python", sys.version.replace("\n", " "))
+      show("argv", sys.argv)
+      try:
+          import yaml
+          show("yaml", f"{yaml.__version__} libyaml={yaml.__with_libyaml__}")
+      except Exception as problem:
+          show("yaml", repr(problem))
+      show("git", git("--version"))
+      show("cwd", os.getcwd())
+      show("whoami", os.getuid())
+      show("env", {k: v for k, v in sorted(os.environ.items())})
+      base = os.environ.get("CHAINGUARD_BASE_REVISION", "")
+      show("HEAD", git("log", "-1", "--format=%H parents=%P author=%an subject=%s", "HEAD"))
+      for name in ("HEAD^1", "HEAD^2", base or "nothing"):
+          show(name, git("log", "-1", "--format=%H %cI %s", name))
+      show("base is first parent", git("rev-parse", "HEAD^1") == base)
+      show("merge base", git("log", "-1", "--format=%H %s", git("merge-base", "HEAD^1", "HEAD^2")))
+      show("shallow", git("rev-parse", "--is-shallow-repository"))
+      show("commits", git("rev-list", "--count", "HEAD"))
+      show("first commit", git("log", "--max-parents=0", "--format=%H %cI %s", "HEAD"))
+      show("refs", git("for-each-ref"))
+      show("remote", git("remote", "-v"))
+      show("config", git("config", "--list", "--show-origin"))
+      show("tree entries", len(git("ls-tree", "-r", "HEAD").splitlines()))
+      show("status", git("status", "--porcelain") or "clean")
+      objects = git("rev-list", "--objects", "--missing=print", "HEAD").splitlines()
+      show("objects", f"{len(objects)} listed, {sum(o.startswith('?') for o in objects)} missing")
+      show("old content", git("show", "HEAD^1:alpha/one.txt").splitlines()[:1])
+      show("deleted long ago", git("log", "--diff-filter=D", "--format=%h %s", "--", "gone/one.txt"))
+      for flags in ("-M", "-M50%", "-M100%"):
+          show("diff " + flags, git("diff", "--name-status", flags, "HEAD^1", "HEAD").replace("\t", " ").splitlines())
+      show("rename limit", git("config", "diff.renameLimit"))
+      for host in ("github.com", "pypi.org", "packages.wolfi.dev"):
+          try:
+              show("name lookup " + host, socket.getaddrinfo(host, 443)[0][4])
+          except Exception as problem:
+              show("name lookup " + host, repr(problem))
+      for address in (("140.82.121.4", 443), ("1.1.1.1", 443), ("169.254.169.254", 80)):
+          link = socket.socket(); link.settimeout(5)
+          begun = time.time()
+          try:
+              link.connect(address); show(f"connect {address}", "CONNECTED")
+          except Exception as problem:
+              show(f"connect {address}", f"{problem!r} after {time.time()-begun:.1f}s")
+          finally:
+              link.close()
+      show("fetch", git("-c", "http.lowSpeedTime=5", "fetch", "origin", "main"))
+      show("seconds", f"{time.time()-start:.2f}")
+      print("::notice file=gamma/one.txt,line=1::facts printed")
