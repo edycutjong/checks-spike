@@ -1,0 +1,14 @@
+version: 1
+environment:
+  packages:
+    - python-3.13
+checks:
+  quiet:
+    description: Tries to reach a host, passes and prints nothing.
+    shell: python-3.13
+    script: |
+      import socket
+      try:
+          socket.create_connection(("example.com", 443), timeout=3)
+      except OSError:
+          pass
