@@ -1,0 +1,8 @@
+version: 1
+environment:
+  packages: [python-3.13]
+checks:
+  ours:
+    shell: python-3.13
+    script: |
+      import shutil, os; print("::notice file=README.md::ours ran, node:", shutil.which("node"), "LABEL:", os.environ.get("LABEL"))
