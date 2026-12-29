@@ -71,4 +71,4 @@ checks:
   two folders:
     script: echo "::notice file=README.md::two folders ran"
     when:
-      changed: ["alpha/**", "beta/**"]
+      changed: ["beta/**"]
